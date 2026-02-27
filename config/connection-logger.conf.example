@@ -1,0 +1,22 @@
+# Connection Logger configuration
+#
+# Format:
+#   name|kind|endpoint|port|timeout
+#
+# Fields:
+#   name     = label shown in the log output
+#   kind     = icmp or tcp
+#   endpoint = IP address or DNS name
+#   port     = required for tcp, blank for icmp
+#   timeout  = seconds before the probe is marked down
+
+default_timeout=3
+
+# Local network devices
+cable_modem|icmp|192.168.1.100||2
+gateway|icmp|192.168.1.1||2
+
+# Internet services
+google_dns|icmp|8.8.8.8||2
+zoom_https|tcp|zoom.us|443|4
+google_meet_https|tcp|meet.google.com|443|4

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run connection reachability logger every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+Persistent=true
+Unit=connection-logger.service
+
+[Install]
+WantedBy=timers.target

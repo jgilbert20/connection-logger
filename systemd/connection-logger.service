@@ -1,0 +1,14 @@
+[Unit]
+Description=Connection reachability logger
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/connection-logger.pl --config /etc/connection-logger.conf --status-log /var/log/connection-logger/status.log --event-log /var/log/connection-logger/daemon.log --lock-file /run/connection-logger.lock
+User=root
+Group=root
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
